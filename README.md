@@ -41,11 +41,7 @@ Site estático em **HTML/CSS/JavaScript**, com mapa em [Leaflet](https://leaflet
 - Prefeituras
 - Jornalistas
 - População de São Vicente
-- Estudantes
-- Professores
-- Mundo inteiro
-- Humanos
-- Animais
+
 
 
 ## Ideias
