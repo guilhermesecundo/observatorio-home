@@ -42,11 +42,9 @@ Site estático em **HTML/CSS/JavaScript**, com mapa em [Leaflet](https://leaflet
 - Jornalistas
 - População de São Vicente
 
-
-
 ## Ideias
 
 - Mapa interativo de bairros com dados de vulnerabilidade climática, escolas e saúde.
 - Facilitar o compatibilidade com os projetos dos outros grupos.
 - Visual agradavel e intuitivo.
--
+- Hub de informações
