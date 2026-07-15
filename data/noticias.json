@@ -1,5 +1,50 @@
 [
-  { "data": "12 jul 2026", "titulo": "Mutirão registra pontos de alagamento na Zona Noroeste", "resumo": "Mapeamento colaborativo com moradores marcou novos pontos críticos de enchente.", "imagem": "images/noticia-mangue.svg" },
-  { "data": "03 jul 2026", "titulo": "Escola municipal instala estação meteorológica", "resumo": "Estação de baixo custo começa a medir o microclima do bairro.", "imagem": "images/noticia-estacao.svg" },
-  { "data": "21 jun 2026", "titulo": "Novo índice de vulnerabilidade climática por bairro", "resumo": "Pesquisa da USP com a Prefeitura cruza renda, população e áreas de risco.", "imagem": "images/noticia-indice.svg" }
+  {
+    "data": "15 jul 2026",
+    "titulo": "Observatório é apresentado à comunidade de São Vicente",
+    "resumo": "Primeira versão do portal reúne mapa, indicadores e notícias num só lugar.",
+    "imagem": "images/noticia-mangue.svg",
+    "destaque": true,
+    "corpo": "Primeira versão do portal reúne mapa, indicadores e notícias num só lugar.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+  },
+  {
+    "data": "12 jul 2026",
+    "titulo": "Mutirão registra pontos de alagamento na Zona Noroeste",
+    "resumo": "Mapeamento colaborativo com moradores marcou novos pontos críticos de enchente.",
+    "imagem": "images/noticia-estacao.svg",
+    "destaque": true,
+    "corpo": "Mapeamento colaborativo com moradores marcou novos pontos críticos de enchente.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+  },
+  {
+    "data": "03 jul 2026",
+    "titulo": "Escola municipal instala estação meteorológica",
+    "resumo": "Estação de baixo custo começa a medir o microclima do bairro.",
+    "imagem": "images/noticia-indice.svg",
+    "destaque": true,
+    "corpo": "Estação de baixo custo começa a medir o microclima do bairro.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+  },
+  {
+    "data": "28 jun 2026",
+    "titulo": "Oficina ensina moradores a consultar dados abertos",
+    "resumo": "Encontro mostrou como usar o portal para acompanhar o próprio bairro.",
+    "imagem": "images/noticia-mangue.svg",
+    "destaque": false,
+    "corpo": "Encontro mostrou como usar o portal para acompanhar o próprio bairro.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+  },
+  {
+    "data": "21 jun 2026",
+    "titulo": "Novo índice de vulnerabilidade climática por bairro",
+    "resumo": "Pesquisa da USP com a Prefeitura cruza renda, população e áreas de risco.",
+    "imagem": "images/noticia-estacao.svg",
+    "destaque": false,
+    "corpo": "Pesquisa da USP com a Prefeitura cruza renda, população e áreas de risco.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+  },
+  {
+    "data": "10 jun 2026",
+    "titulo": "Parceria amplia rede de sensores comunitários",
+    "resumo": "Mais escolas e associações passam a coletar dados locais de chuva e calor.",
+    "imagem": "images/noticia-indice.svg",
+    "destaque": false,
+    "corpo": "Mais escolas e associações passam a coletar dados locais de chuva e calor.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+  }
 ]

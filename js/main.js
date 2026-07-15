@@ -6,6 +6,7 @@ import { initLegend, updateLegend } from './legend.js';
 import { initDrawer, openDrawer } from './drawer.js';
 import { initSearch } from './search.js';
 import { renderWords, renderHighlights, renderNews, initCarousel, renderSite } from './content.js';
+import { initBusca } from './busca.js';
 import { initEasterEgg } from './easteregg.js';
 
 // Menu (hambúrguer) no mobile
@@ -38,8 +39,18 @@ function initMapControls() {
   if (window.matchMedia('(max-width:760px)').matches) set(true); // começa recolhido no celular
 }
 
+// Logo: usa a imagem oficial se existir (images/logo-coopclima.svg); senão, o texto.
+function initLogo() {
+  const img = document.querySelector('.logo-img');
+  const fb = document.querySelector('.logo-fallback');
+  if (!img || !fb) return;
+  img.addEventListener('load', () => { img.hidden = false; fb.hidden = true; });
+  img.addEventListener('error', () => { img.hidden = true; fb.hidden = false; });
+}
+
 async function main() {
   initMenu();
+  initLogo();
   initMapControls();
   try {
     const data = await loadAll(CONFIG.paths);
@@ -82,6 +93,7 @@ async function main() {
     renderNews(data.noticias);
     initCarousel();
     renderSite(data.site);
+    initBusca({ bairros, noticias: data.noticias, onBairro: (f) => openDrawer(f, choropleth.focus) });
     initEasterEgg(data.site.equipe);
   } catch (err) {
     console.error(err);

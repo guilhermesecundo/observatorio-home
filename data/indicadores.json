@@ -1,6 +1,9 @@
 [
-  { "key": "vuln",      "label": "Vulnerabilidade climática", "prop": "vuln",      "format": "score" },
-  { "key": "renda",     "label": "Renda média (R$)",          "prop": "renda",     "format": "currency" },
-  { "key": "pop",       "label": "População",                 "prop": "pop",       "format": "integer" },
-  { "key": "densidade", "label": "Densidade (hab/km²)",       "prop": "densidade", "format": "integer" }
+  { "key": "vuln",       "label": "Vulnerabilidade climática", "prop": "vuln",       "format": "score" },
+  { "key": "renda",      "label": "Renda média (R$)",          "prop": "renda",      "format": "currency" },
+  { "key": "pop",        "label": "População",                 "prop": "pop",        "format": "integer" },
+  { "key": "densidade",  "label": "Densidade (hab/km²)",       "prop": "densidade",  "format": "integer" },
+  { "key": "pct_negra",  "label": "População negra (%)",        "prop": "pct_negra",  "format": "percent" },
+  { "key": "pct_branca", "label": "População branca (%)",       "prop": "pct_branca", "format": "percent" },
+  { "key": "pct_indigena","label": "População indígena (%)",    "prop": "pct_indigena","format": "percent" }
 ]

@@ -20,7 +20,8 @@
   "contato": {
     "email": "observatorio.saovicente@usp.br",
     "instituicao": "EACH–USP · Governo Aberto (ACH3778) · Projeto FAPESP Coop Clima",
-    "descricao": "Dúvidas, sugestões, dados ou parcerias? Fale com a gente."
+    "descricao": "Dúvidas, sugestões, dados ou parcerias? Fale com a gente.",
+    "endereco": "Av. Antônio Emmerich, 1000 — Itararé, São Vicente/SP · CEP 11320-000 (endereço fictício)"
   },
   "redes": [
     {
@@ -29,6 +30,10 @@
     },
     {
       "label": "Facebook",
+      "url": "#"
+    },
+    {
+      "label": "WhatsApp",
       "url": "#"
     }
   ],
@@ -70,5 +75,71 @@
     "Cauã Gabriel Muniz dos Santos",
     "Pedro Henrique Marchi de Freitas Branco",
     "Leonel Gabriel Muniz"
+  ],
+  "assuntos": [
+    "Dúvida geral",
+    "Sugestão de dado",
+    "Correção de informação",
+    "Parceria / imprensa",
+    "Acessibilidade",
+    "Outro"
+  ],
+  "projetos": [
+    {
+      "titulo": "Conheça seu Bairro",
+      "desc": "Painel do seu bairro.",
+      "url": "#",
+      "tipo": "site",
+      "mapavel": true
+    },
+    {
+      "titulo": "Mapa das Desigualdades",
+      "desc": "Vulnerabilidade social no território.",
+      "url": "#",
+      "tipo": "site",
+      "mapavel": true
+    },
+    {
+      "titulo": "Riscos Climáticos",
+      "desc": "Inundação e deslizamento.",
+      "url": "#",
+      "tipo": "app",
+      "mapavel": true
+    },
+    {
+      "titulo": "Serviços Públicos",
+      "desc": "Escolas e saúde por perto.",
+      "url": "#",
+      "tipo": "site",
+      "mapavel": false
+    },
+    {
+      "titulo": "Saúde e Clima",
+      "desc": "Unidades expostas a eventos.",
+      "url": "#",
+      "tipo": "site",
+      "mapavel": true
+    },
+    {
+      "titulo": "Educação e Território",
+      "desc": "Clima e acesso à escola.",
+      "url": "#",
+      "tipo": "app",
+      "mapavel": false
+    },
+    {
+      "titulo": "Áreas Contaminadas",
+      "desc": "Passivos ambientais.",
+      "url": "#",
+      "tipo": "site",
+      "mapavel": true
+    },
+    {
+      "titulo": "Portal de Dados Abertos",
+      "desc": "Baixe as bases.",
+      "url": "#",
+      "tipo": "site",
+      "mapavel": false
+    }
   ]
 }

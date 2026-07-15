@@ -92,11 +92,18 @@ export function createOverlays(map, camadas, dataByKey) {
       layer = L.layerGroup();
       (gj.features || []).forEach((f) => {
         const [lng, lat] = f.geometry.coordinates;
-        const nome = (f.properties && f.properties.nome) || cam.label;
-        const aprox = f.properties && f.properties.aprox ? ' (aprox.)' : '';
+        const p = f.properties || {};
+        const nome = p.nome || cam.label;
+        const aprox = p.aprox ? ' <em>(local aproximado)</em>' : '';
+        let extra = '';
+        if (p.tipo) extra += `<div class="pop-tipo">${p.tipo}</div>`;
+        if (p.rede) extra += `<div><b>Rede:</b> ${p.rede}</div>`;
+        if (p.etapas) extra += `<div><b>Etapas:</b> ${p.etapas.join(', ')}</div>`;
+        if (p.especialidades) extra += `<div><b>Serviços:</b> ${p.especialidades.join(', ')}</div>`;
+        const popup = `<div class="pop"><h4>${nome}</h4>${extra}${aprox}</div>`;
         L.circleMarker([lat, lng], {
-          radius: 5, color: '#ffffff', weight: 1.5, fillColor: cam.cor, fillOpacity: 1,
-        }).bindTooltip(nome + aprox).addTo(layer);
+          radius: 6, color: '#ffffff', weight: 1.5, fillColor: cam.cor, fillOpacity: 1,
+        }).bindPopup(popup).addTo(layer);
       });
     }
 

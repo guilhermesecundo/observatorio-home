@@ -8,6 +8,7 @@ export function formatValue(value, type) {
     case 'currency': return 'R$ ' + Number(value).toLocaleString('pt-BR');
     case 'integer':  return Number(value).toLocaleString('pt-BR');
     case 'score':    return value + '/100';
+    case 'percent':  return Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
     case 'level':    return LEVELS[value] ?? '—';
     case 'bool':     return value ? 'Sim' : 'Não';
     default:         return String(value);

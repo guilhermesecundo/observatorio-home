@@ -2,65 +2,76 @@
 import { CONFIG } from './config.js';
 import { formatValue } from './format.js';
 
+// Ícones das redes (SVG embutido — não depende de arquivo externo)
+const ICON = {
+  Instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>',
+  Facebook: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.64C16.7 3.6 15.75 3.5 14.65 3.5c-2.3 0-3.9 1.4-3.9 4v2.4H8v3.1h2.75V21z"/></svg>',
+  WhatsApp: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.6c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64 2.4 1.04 2.4.7 2.84.66.44-.04 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15z"/></svg>',
+};
+
 export function renderWords(palavras) {
   document.getElementById('words').innerHTML = (palavras || [])
     .map((w) => `<span class="word ${w.destaque ? 'hl' : ''}">${w.texto}</span>`)
     .join('');
 }
 
-// Destaques calculados a partir das feições (nada fixo no HTML).
 export function renderHighlights(features) {
   const props = features.map((f) => f.properties);
   const limiar = CONFIG.destaques.altoRiscoLimiar;
-
   const maisVuln = [...props].sort((a, b) => b[CONFIG.vulnField] - a[CONFIG.vulnField])[0];
   const menorRenda = [...props].sort((a, b) => a.renda - b.renda)[0];
   const popAltoRisco = props.filter((p) => p[CONFIG.vulnField] >= limiar).reduce((s, p) => s + p.pop, 0);
-
   const cards = [
-    { num: maisVuln[CONFIG.nameField],
-      lab: `Bairro com maior vulnerabilidade climática: ${maisVuln[CONFIG.vulnField]}/100.`,
-      src: 'Fonte: Censo 2022 (IBGE) + Defesa Civil' },
-    { num: formatValue(popAltoRisco, 'integer'),
-      lab: `Pessoas vivem em bairros de alta vulnerabilidade (índice ≥ ${limiar}).`,
-      src: 'Fonte: Censo 2022 (IBGE)' },
-    { num: menorRenda[CONFIG.nameField],
-      lab: `Bairro de menor renda média: ${formatValue(menorRenda.renda, 'currency')}.`,
-      src: 'Fonte: Censo 2022 (IBGE)' },
+    { num: maisVuln[CONFIG.nameField], lab: `Bairro com maior vulnerabilidade climática: ${maisVuln[CONFIG.vulnField]}/100.`, src: 'Fonte: Censo 2022 (IBGE) + Defesa Civil' },
+    { num: formatValue(popAltoRisco, 'integer'), lab: `Pessoas vivem em bairros de alta vulnerabilidade (índice ≥ ${limiar}).`, src: 'Fonte: Censo 2022 (IBGE)' },
+    { num: menorRenda[CONFIG.nameField], lab: `Bairro de menor renda média: ${formatValue(menorRenda.renda, 'currency')}.`, src: 'Fonte: Censo 2022 (IBGE)' },
   ];
-
   document.getElementById('highlights').innerHTML = cards
     .map((c) => `<div class="hl"><div class="num">${c.num}</div><div class="lab">${c.lab}</div><div class="src">${c.src}</div></div>`)
     .join('');
 }
 
-export function renderNews(noticias) {
-  document.getElementById('newsgrid').innerHTML = (noticias || [])
-    .map((n) => `
-      <article class="nw">
-        ${n.imagem ? `<img src="${n.imagem}" alt="">` : ''}
-        <div class="body">
-          <div class="meta">${n.data}</div>
-          <h3>${n.titulo}</h3>
-          <p>${n.resumo || ''}</p>
-        </div>
-      </article>`)
-    .join('');
+// Home mostra só os destaques; cada card leva à página da notícia (id = índice global).
+export function renderNews(noticias, { somenteDestaques = true } = {}) {
+  const list = noticias.map((n, i) => ({ n, i })).filter((x) => !somenteDestaques || x.n.destaque);
+  document.getElementById('newsgrid').innerHTML = list.map(({ n, i }) => `
+    <a class="nw" href="noticia.html?id=${i}">
+      ${n.imagem ? `<img src="${n.imagem}" alt="">` : ''}
+      <div class="body">
+        <div class="meta">${n.data}</div>
+        <h3>${n.titulo}</h3>
+        <p>${n.resumo || ''}</p>
+        <span class="nw-more">Ler notícia →</span>
+      </div>
+    </a>`).join('');
 }
 
-// Carrossel de notícias (rolagem horizontal com botões).
 export function initCarousel() {
   const track = document.getElementById('newsgrid');
   const prev = document.getElementById('news-prev');
   const next = document.getElementById('news-next');
   if (!track) return;
-  const step = () => Math.max(280, track.clientWidth * 0.8);
+  const step = () => Math.max(320, track.clientWidth * 0.8);
   if (prev) prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
   if (next) next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
 }
 
-// Preenche as áreas do "site" (sobre, oferece, contato, redes, links, público, créditos, licença)
-// e conecta o formulário de contato (abre o app de e-mail — sem backend).
+// Projetos/módulos das outras equipes: link externo; se for app, mostra selos de loja.
+export function renderProjetos(projetos) {
+  const box = document.getElementById('projetos');
+  if (!box) return;
+  box.innerHTML = (projetos || []).map((p) => {
+    const tag = p.mapavel ? '<span class="ptag map">No mapa</span>' : '<span class="ptag ext">Página própria</span>';
+    const acao = p.tipo === 'app'
+      ? `<div class="stores">
+           <a href="${p.url}"><img src="images/badge-appstore.svg" alt="Baixar na App Store"></a>
+           <a href="${p.url}"><img src="images/badge-googleplay.svg" alt="Disponível no Google Play"></a>
+         </div>`
+      : `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">Acessar →</a>`;
+    return `<div class="proj"><div class="ptags">${tag}</div><h3>${p.titulo}</h3><p>${p.desc}</p>${acao}</div>`;
+  }).join('');
+}
+
 export function renderSite(site) {
   if (site.sobre) {
     document.getElementById('sobre-titulo').textContent = site.sobre.titulo || '';
@@ -70,38 +81,40 @@ export function renderSite(site) {
   document.getElementById('oferece').innerHTML = (site.oferece || [])
     .map((o) => `<div class="of"><h3>${o.titulo}</h3><p>${o.desc}</p></div>`).join('');
 
-  document.getElementById('contato-desc').textContent = site.contato.descricao || '';
+  const c = site.contato || {};
+  document.getElementById('contato-desc').textContent = c.descricao || '';
   document.getElementById('contato-info').innerHTML =
-    `<a href="mailto:${site.contato.email}">${site.contato.email}</a><br>${site.contato.instituicao}`;
+    `<a href="mailto:${c.email}">${c.email}</a><br>${c.instituicao || ''}` +
+    (c.endereco ? `<br><span class="endereco">${c.endereco}</span>` : '');
 
   document.getElementById('redes').innerHTML = (site.redes || [])
-    .map((r) => `<a class="rede" href="${r.url}" target="_blank" rel="noopener">${r.label}</a>`).join('');
+    .map((r) => `<a class="rede" href="${r.url}" target="_blank" rel="noopener" aria-label="${r.label}" title="${r.label}">${ICON[r.label] || r.label}</a>`).join('');
 
   document.getElementById('links').innerHTML = (site.links || [])
     .map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('');
 
-  document.getElementById('publico').innerHTML =
-    'Para quem é: ' + (site.publico || []).join(' · ');
-
-  document.getElementById('creditos').innerHTML =
-    '<b>Equipe 10</b>' + (site.equipe || []).map((n) => `<span>${n}</span>`).join('');
+  // assunto do contato
+  const sel = document.getElementById('f-assunto');
+  if (sel) sel.innerHTML = (site.assuntos || []).map((a) => `<option>${a}</option>`).join('');
 
   if (site.licenca) {
     const lc = site.licenca;
     document.getElementById('licenca').innerHTML =
       `© ${lc.atualizacao} · Código sob <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">${lc.codigo}</a> · ` +
-      `Conteúdo sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">${lc.conteudo}</a> · ` +
-      `Dados: ${lc.dados}`;
+      `Conteúdo sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener">${lc.conteudo}</a> · Dados: ${lc.dados}`;
   }
 
+  renderProjetos(site.projetos);
+
   const form = document.getElementById('form-contato');
-  form.addEventListener('submit', (e) => {
+  if (form) form.addEventListener('submit', (e) => {
     e.preventDefault();
     const nome = document.getElementById('f-nome').value;
     const msg = document.getElementById('f-msg').value;
     const de = document.getElementById('f-email').value;
-    const assunto = encodeURIComponent(`[Observatório] contato de ${nome}`);
-    const corpo = encodeURIComponent(`${msg}\n\n— ${nome} (${de})`);
-    window.location.href = `mailto:${site.contato.email}?subject=${assunto}&body=${corpo}`;
+    const assunto = (document.getElementById('f-assunto') || {}).value || 'Contato';
+    const s = encodeURIComponent(`[Observatório] ${assunto} — ${nome}`);
+    const b = encodeURIComponent(`${msg}\n\n— ${nome} (${de})`);
+    window.location.href = `mailto:${c.email}?subject=${s}&body=${b}`;
   });
 }

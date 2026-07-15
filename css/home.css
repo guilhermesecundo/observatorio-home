@@ -180,3 +180,107 @@ footer .logo span{ color:var(--laranja); }
 .egg-names{ display:flex; flex-direction:column; gap:6px; margin-bottom:16px; font-size:16px; }
 .egg-box p{ color:#b9d9c8; font-size:13px; margin:0 0 18px; }
 .egg-box button{ border:0; background:var(--laranja); color:#fff; font-weight:700; padding:11px 24px; border-radius:11px; cursor:pointer; font-family:var(--fbody); }
+
+/* ---- Ajustes desta rodada ---- */
+
+/* Logo (imagem oficial + fallback de texto) */
+.brand{ display:flex; align-items:center; text-decoration:none; }
+.logo-img{ height:40px; width:auto; display:block; }
+
+/* Justiça climática: centralizado */
+.about .sec-head{ margin-left:auto; margin-right:auto; text-align:center; }
+.about .words{ justify-content:center; }
+
+/* Redes sociais como ícones circulares */
+.redes{ align-items:center; }
+.rede{ width:42px; height:42px; padding:0; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; transition:transform .15s, filter .15s; }
+.rede img{ width:20px; height:20px; display:block; }
+.redes .rede:nth-child(1){ background:var(--laranja); }
+.redes .rede:nth-child(2){ background:var(--azul); }
+.redes .rede:nth-child(3){ background:var(--verde); }
+.rede:hover{ transform:translateY(-2px); filter:brightness(1.08); }
+
+/* Card de notícia agora é link */
+a.nw{ display:block; color:inherit; text-decoration:none; }
+a.nw:hover{ outline:2px solid var(--azul); }
+.nw-more{ display:inline-block; margin-top:10px; font-size:12px; font-weight:700; color:var(--azul); }
+
+/* Página de notícia */
+.artigo-wrap{ max-width:760px; margin:0 auto; padding:40px 22px 80px; }
+.voltar{ display:inline-block; margin-bottom:20px; font-weight:700; color:var(--verde); }
+.voltar:hover{ color:var(--laranja); }
+#artigo .artigo-img{ width:100%; height:300px; object-fit:cover; border-radius:16px; margin-bottom:20px; }
+#artigo .artigo-data{ font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+#artigo h1{ font-size:clamp(30px,5vw,48px); text-transform:uppercase; margin:6px 0 20px; }
+#artigo p{ font-size:17px; line-height:1.7; margin:0 0 16px; }
+
+/* ===== Rodada: busca, projetos, contato, rodapé, popup ===== */
+
+/* Header: busca + menu à direita */
+.brand{ margin-right:auto; }
+.top-right{ display:flex; align-items:center; gap:4px; order:3; }
+nav.main{ order:2; }
+.icon-btn{ background:none; border:0; color:#fff; font-size:18px; cursor:pointer; padding:8px; border-radius:8px; }
+.icon-btn:hover{ background:rgba(255,255,255,.12); }
+
+/* Busca global (overlay) */
+.busca{ position:fixed; inset:0; z-index:1700; background:rgba(6,10,16,.7); align-items:flex-start; justify-content:center; padding:70px 20px; }
+.busca.open{ display:flex; }
+.busca-box{ background:#fff; border-radius:16px; width:min(560px,100%); padding:18px; }
+.busca-input{ width:100%; font-size:17px; padding:14px; border:1px solid var(--line); border-radius:10px; font-family:var(--fbody); }
+.busca-input:focus{ outline:2px solid var(--azul); }
+.busca-results{ margin-top:10px; display:flex; flex-direction:column; gap:2px; max-height:50vh; overflow:auto; }
+.bres{ text-align:left; background:none; border:0; padding:10px 12px; border-radius:8px; cursor:pointer; font-size:15px; color:var(--ink); }
+.bres:hover{ background:var(--paper); }
+.btipo{ display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; color:#fff; background:var(--verde); border-radius:99px; padding:2px 8px; margin-right:8px; }
+.bempty{ color:var(--muted); font-size:14px; padding:10px; }
+.busca-close{ margin-top:10px; background:var(--paper); border:0; border-radius:8px; padding:9px 14px; cursor:pointer; font-family:var(--fbody); font-weight:700; }
+
+/* Projetos e módulos */
+.projetos-sec{ background:#f0e9e2; }
+.proj-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media (max-width:900px){ .proj-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .proj-grid{ grid-template-columns:1fr; } }
+.proj{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:8px; }
+.ptag{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; padding:3px 9px; border-radius:99px; }
+.ptag.map{ background:#dcefe6; color:var(--verde); }
+.ptag.ext{ background:#e6edf2; color:#456; }
+.proj h3{ font-size:17px; text-transform:uppercase; margin:2px 0; }
+.proj p{ font-size:13px; color:var(--muted); margin:0; flex:1; }
+.proj-link{ font-weight:700; color:var(--azul); font-size:14px; }
+.stores{ display:flex; flex-direction:column; gap:6px; }
+.stores img{ height:38px; width:auto; }
+
+/* Contato: assunto */
+.f-label{ font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+.form select{ font-family:var(--fbody); font-size:15px; padding:12px 14px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:#fff; }
+.form select:focus{ outline:2px solid var(--azul); outline-offset:1px; }
+.endereco{ color:var(--muted); font-size:12px; }
+.ver-todas{ color:var(--azul); font-weight:700; white-space:nowrap; }
+
+/* Notícias um pouco maiores */
+.newsgrid .nw{ flex-basis:360px; }
+.newsgrid .nw img{ height:190px; }
+
+/* Rodapé */
+.foot-desc{ margin:8px 0 6px; }
+.foot-end{ font-size:12px; color:#8f8a84; margin:0; }
+.sitemap{ display:flex; flex-direction:column; gap:7px; }
+.sitemap b{ color:#fff; font-family:var(--fdisp); font-weight:400; font-size:18px; margin-bottom:4px; }
+.sitemap a{ color:#b6b0aa; font-size:13px; }
+.sitemap a:hover{ color:var(--azul); }
+
+/* Popup de ponto (escola/saúde) */
+.pop{ font-size:13px; line-height:1.4; }
+.pop h4{ font-family:var(--fdisp); font-weight:400; font-size:18px; margin:0 0 4px; }
+.pop-tipo{ display:inline-block; background:var(--verde); color:#fff; border-radius:99px; padding:1px 9px; font-size:11px; font-weight:700; margin-bottom:5px; }
+.pop div{ margin:2px 0; }
+
+/* Página /noticias: lista cronológica */
+.nrow{ display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); color:inherit; text-decoration:none; }
+.nrow img{ width:150px; height:96px; object-fit:cover; border-radius:10px; flex:none; }
+.nrow .meta{ font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.nrow h3{ font-size:20px; text-transform:uppercase; margin:2px 0 4px; }
+.nrow p{ font-size:14px; color:var(--muted); margin:0; }
+.nrow:hover h3{ color:var(--verde); }
+@media (max-width:560px){ .nrow img{ width:96px; height:72px; } }

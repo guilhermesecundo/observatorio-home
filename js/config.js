@@ -31,18 +31,22 @@ export const CONFIG = {
     { key: 'saude',        tipo: 'ponto',    arquivo: 'data/saude.geojson',        cor: '#00a3e0', label: 'Saúde' },
     { key: 'inundacao',    tipo: 'poligono', arquivo: 'data/inundacao.geojson',    cor: '#00a3e0', label: 'Área de inundação' },
     { key: 'deslizamento', tipo: 'ponto',    arquivo: 'data/deslizamento.geojson', cor: '#e87722', label: 'Risco de deslizamento' },
-    { key: 'favelas',      tipo: 'poligono', arquivo: 'data/favelas.geojson',      cor: '#874a33', label: 'Favelas / comunidades' },
+    { key: 'favelas',      tipo: 'poligono', arquivo: 'data/favelas.geojson',      cor: '#874a33', label: 'Comunidades' },
     { key: 'contaminadas', tipo: 'ponto',    arquivo: 'data/contaminadas.geojson', cor: '#1a1e2c', label: 'Áreas contaminadas' },
   ],
 
   // Campos exibidos no resumo do bairro (drawer)
   resumoCampos: [
-    { prop: 'pop',       label: 'População',              type: 'integer' },
-    { prop: 'renda',     label: 'Renda média',            type: 'currency' },
-    { prop: 'densidade', label: 'Densidade (hab/km²)',    type: 'integer' },
-    { prop: 'inund',     label: 'Risco de inundação',     type: 'bool' },
-    { prop: 'desl',      label: 'Risco de deslizamento',  type: 'bool' },
-    { prop: 'favela',    label: 'Favela / comunidade',    type: 'bool' },
+    { prop: 'pop',          label: 'População',              type: 'integer' },
+    { prop: 'renda',        label: 'Renda média',            type: 'currency' },
+    { prop: 'densidade',    label: 'Densidade (hab/km²)',    type: 'integer' },
+    { prop: 'setores',      label: 'Setores censitários',    type: 'integer' },
+    { prop: 'pct_negra',    label: 'População negra',         type: 'percent' },
+    { prop: 'pct_branca',   label: 'População branca',        type: 'percent' },
+    { prop: 'pct_indigena', label: 'População indígena',      type: 'percent' },
+    { prop: 'inund',        label: 'Risco de inundação',     type: 'bool' },
+    { prop: 'desl',         label: 'Risco de deslizamento',  type: 'bool' },
+    { prop: 'comunidade',   label: 'Comunidade urbana',      type: 'bool' },
   ],
 
   // Parâmetros dos destaques calculados
