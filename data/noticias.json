@@ -1,0 +1,5 @@
+[
+  { "data": "12 jul 2026", "titulo": "Mutirão registra pontos de alagamento na Zona Noroeste", "resumo": "Mapeamento colaborativo com moradores marcou novos pontos críticos de enchente.", "imagem": "images/noticia-mangue.svg" },
+  { "data": "03 jul 2026", "titulo": "Escola municipal instala estação meteorológica", "resumo": "Estação de baixo custo começa a medir o microclima do bairro.", "imagem": "images/noticia-estacao.svg" },
+  { "data": "21 jun 2026", "titulo": "Novo índice de vulnerabilidade climática por bairro", "resumo": "Pesquisa da USP com a Prefeitura cruza renda, população e áreas de risco.", "imagem": "images/noticia-indice.svg" }
+]

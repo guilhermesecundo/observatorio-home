@@ -1,0 +1,74 @@
+{
+  "sobre": {
+    "titulo": "Um retrato do território para agir com justiça",
+    "texto": "O Observatório de Justiça Climática de São Vicente reúne dados públicos e da pesquisa (Projeto FAPESP Coop Clima, EACH–USP) para tornar visível como as mudanças climáticas afetam de forma desigual os bairros da cidade. É um espaço para consultar, comparar e reutilizar informação — apoiando transparência, participação e decisões mais justas."
+  },
+  "oferece": [
+    {
+      "titulo": "Mapa do território",
+      "desc": "Bairros de São Vicente por vulnerabilidade, renda, população e densidade."
+    },
+    {
+      "titulo": "Serviços e riscos",
+      "desc": "Escolas, saúde, inundação, deslizamento e áreas contaminadas em camadas."
+    },
+    {
+      "titulo": "Dados abertos",
+      "desc": "Bases do Censo, INEP e CNES para consultar, comparar e reutilizar."
+    }
+  ],
+  "contato": {
+    "email": "observatorio.saovicente@usp.br",
+    "instituicao": "EACH–USP · Governo Aberto (ACH3778) · Projeto FAPESP Coop Clima",
+    "descricao": "Dúvidas, sugestões, dados ou parcerias? Fale com a gente."
+  },
+  "redes": [
+    {
+      "label": "Instagram",
+      "url": "#"
+    },
+    {
+      "label": "Facebook",
+      "url": "#"
+    }
+  ],
+  "links": [
+    {
+      "label": "EACH–USP",
+      "url": "https://www5.each.usp.br"
+    },
+    {
+      "label": "Coop Clima",
+      "url": "#"
+    },
+    {
+      "label": "FAPESP",
+      "url": "https://fapesp.br"
+    },
+    {
+      "label": "Prefeitura de São Vicente",
+      "url": "https://www.saovicente.sp.gov.br"
+    }
+  ],
+  "publico": [
+    "Sociedade civil",
+    "ONGs",
+    "Prefeituras",
+    "Jornalistas",
+    "População de São Vicente"
+  ],
+  "licenca": {
+    "codigo": "GNU GPLv3",
+    "conteudo": "CC BY-SA 4.0",
+    "dados": "IBGE · INEP · CNES/DATASUS",
+    "atualizacao": "2026"
+  },
+  "equipe": [
+    "Bruno Henrique Ferreira Correia",
+    "João Gabriel De Senna Lamolha",
+    "Guilherme Secundo Santos",
+    "Cauã Gabriel Muniz dos Santos",
+    "Pedro Henrique Marchi de Freitas Branco",
+    "Leonel Gabriel Muniz"
+  ]
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observatório de Justiça Climática · Coop Clima São Vicente</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+
+  <link rel="stylesheet" href="css/identidade.css">
+  <link rel="stylesheet" href="css/home.css">
+  <!-- CSS crítico defensivo: garante que sobreposições fiquem escondidas mesmo se o CSS externo falhar -->
+  <style>.egg{display:none}.modal{display:none}</style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="top">
+    <div class="wrap">
+      <!-- SUBSTITUIR pelo arquivo oficial do logo (SVG/PNG); não recriar a logomarca à mão -->
+      <div class="logo" id="logo">COOP <span>CLIMA</span><small>SÃO VICENTE</small></div>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main" id="nav">
+        <a href="#observatorio">Sobre</a>
+        <a href="#justica">O que é</a>
+        <a href="#destaques">Destaques</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO / MAPA -->
+    <div class="hero">
+      <div id="map"></div>
+      <div class="scrim"></div>
+
+      <div class="mapctl" id="mapctl">
+        <button class="mapctl-toggle" id="mapctl-toggle" aria-expanded="true">Camadas do mapa</button>
+        <div class="mapctl-body">
+          <label for="indicator">Colorir por</label>
+          <select id="indicator"></select>
+          <label>Pontos</label>
+          <div class="layers" id="layers"></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <b id="legtitle">—</b>
+        <div class="gradbar"></div>
+        <div class="gradlab"><span id="legmin">—</span><span id="legmax">—</span></div>
+      </div>
+
+      <div class="hero-content"><div class="hero-inner">
+        <span class="eyebrow">Justiça climática · dados públicos e pesquisa</span>
+        <h1>Conheça o clima do seu
+          <span class="scribble-word">bairro
+            <svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18,42 C18,16 62,9 101,9 C152,9 186,21 186,43 C186,68 139,75 97,73 C54,71 23,64 20,43" fill="none" stroke="#e87722" stroke-width="5" stroke-linecap="round"/></svg>
+          </span>
+        </h1>
+        <p class="lead">Um retrato dos bairros de São Vicente: quem vive onde, quais áreas correm mais risco e onde a desigualdade se soma às ameaças climáticas.</p>
+        <div class="search">
+          <input id="q" list="bairrolist" placeholder="Pesquise seu bairro" autocomplete="off" aria-label="Pesquise seu bairro">
+          <datalist id="bairrolist"></datalist>
+          <button id="go">Ver bairro</button>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#destaques">Ver indicadores</a>
+          <a class="btn btn-ghost" href="#observatorio">Sobre o observatório</a>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- DRAWER RESUMO -->
+    <aside class="drawer" id="drawer" aria-label="Resumo do bairro">
+      <button class="close" id="dclose" aria-label="Fechar">×</button>
+      <span class="eyebrow">Resumo do bairro</span>
+      <h3 id="dname">—</h3>
+      <div class="sub" id="dvuln">—</div>
+      <div id="dbody"></div>
+    </aside>
+
+    <!-- SOBRE O OBSERVATÓRIO -->
+    <section class="sobre-obs" id="observatorio">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Sobre o observatório</span>
+          <h2 id="sobre-titulo">—</h2>
+          <p id="sobre-texto">—</p>
+        </div>
+        <div class="oferece" id="oferece"></div>
+      </div>
+    </section>
+
+    <!-- O QUE É JUSTIÇA CLIMÁTICA -->
+    <section class="about" id="justica">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">O que é justiça climática</span>
+          <h2>Nem todo mundo sente o clima do mesmo jeito</h2>
+          <p>Enchentes, deslizamentos e calor atingem mais quem tem menos. Ouvir antes de falar, somar com um objetivo comum: o observatório mostra onde risco ambiental e vulnerabilidade social se encontram.</p>
+        </div>
+        <div class="words" id="words"></div>
+      </div>
+    </section>
+
+    <!-- DESTAQUES -->
+    <section id="destaques">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Indicadores em destaque</span>
+          <h2>O que os dados mostram</h2>
+          <p>Uma leitura rápida do território de São Vicente.</p>
+        </div>
+        <div class="cards3" id="highlights"></div>
+      </div>
+    </section>
+
+    <!-- NOTÍCIAS (carrossel) -->
+    <section class="news" id="noticias">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Acontece no observatório</span>
+          <h2>Notícias</h2>
+          <p>Novidades do observatório e da pesquisa em São Vicente.</p>
+        </div>
+        <div class="news-carousel">
+          <button class="car-btn" id="news-prev" aria-label="Anterior">‹</button>
+          <div class="newsgrid" id="newsgrid"></div>
+          <button class="car-btn" id="news-next" aria-label="Próximo">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Contato</span>
+          <h2>Fale com o observatório</h2>
+          <p id="contato-desc"></p>
+        </div>
+        <div class="contato-grid">
+          <div class="ccard">
+            <h3>Onde nos encontrar</h3>
+            <p class="contato-info" id="contato-info"></p>
+            <div class="redes" id="redes"></div>
+            <h4>Links úteis</h4>
+            <div class="links" id="links"></div>
+          </div>
+          <form class="ccard form" id="form-contato">
+            <h3>Mande uma mensagem</h3>
+            <input id="f-nome" placeholder="Seu nome" required aria-label="Seu nome">
+            <input id="f-email" type="email" placeholder="Seu e-mail" required aria-label="Seu e-mail">
+            <textarea id="f-msg" placeholder="Sua mensagem" rows="5" required aria-label="Sua mensagem"></textarea>
+            <button type="submit">Enviar mensagem</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="logo">COOP <span>CLIMA</span> · SÃO VICENTE</div>
+        Observatório de Justiça Climática · Governo Aberto (ACH3778) · EACH–USP · Projeto FAPESP Coop Clima
+        <div class="publico" id="publico"></div>
+      </div>
+      <div class="creditos" id="creditos"></div>
+    </div>
+    <div class="wrap">
+      <div class="licenca" id="licenca"></div>
+    </div>
+  </footer>
+
+  <!-- EASTER EGG (créditos) -->
+  <div class="egg" id="egg"><div class="egg-box">
+    <h3>🌱 Equipe 10</h3>
+    <div class="egg-names" id="egg-names"></div>
+    <p>Você achou o easter egg! Feito com carinho para São Vicente.</p>
+    <button id="egg-close">Fechar</button>
+  </div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

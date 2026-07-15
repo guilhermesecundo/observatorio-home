@@ -1,0 +1,6 @@
+[
+  { "key": "vuln",      "label": "Vulnerabilidade climática", "prop": "vuln",      "format": "score" },
+  { "key": "renda",     "label": "Renda média (R$)",          "prop": "renda",     "format": "currency" },
+  { "key": "pop",       "label": "População",                 "prop": "pop",       "format": "integer" },
+  { "key": "densidade", "label": "Densidade (hab/km²)",       "prop": "densidade", "format": "integer" }
+]
