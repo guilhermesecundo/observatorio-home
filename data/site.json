@@ -26,15 +26,15 @@
   "redes": [
     {
       "label": "Instagram",
-      "url": "#"
+      "url": "https://www.instagram.com/coop.clima/"
     },
     {
       "label": "Facebook",
-      "url": "#"
+      "url": "https://facebook.com"
     },
     {
       "label": "WhatsApp",
-      "url": "#"
+      "url": "https://whatsapp.com"
     }
   ],
   "links": [
@@ -44,7 +44,7 @@
     },
     {
       "label": "Coop Clima",
-      "url": "#"
+      "url": "https://coopclima.usp.br"
     },
     {
       "label": "FAPESP",

@@ -25,6 +25,15 @@ export function createMap() {
     maxZoom: CONFIG.tileLayer.maxZoom,
   }).addTo(map);
 
+  // Ctrl to zoom
+  map.scrollWheelZoom.disable();
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Control') map.scrollWheelZoom.enable();
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.key === 'Control') map.scrollWheelZoom.disable();
+  });
+
   return map;
 }
 
@@ -45,7 +54,9 @@ export function createChoropleth(map, geojson, { onSelect }) {
   const geoLayer = L.geoJSON(geojson, {
     style: () => CONFIG.polygonStyle,
     onEachFeature: (feature, layer) => {
-      layer.bindTooltip(feature.properties[CONFIG.nameField]);
+      const p = feature.properties;
+      const t = `<b>${p[CONFIG.nameField]}</b><br>População: ${p.pop.toLocaleString('pt-BR')}<br>Vulnerabilidade: ${p.vuln}`;
+      layer.bindTooltip(t);
       layer.on('mouseover', () => layer.setStyle(CONFIG.polygonHover));
       layer.on('mouseout', () => paint(layer));
       layer.on('click', () => onSelect(feature));
@@ -108,13 +119,17 @@ export function createOverlays(map, camadas, dataByKey) {
     }
 
     const id = 'ly-' + cam.key;
+    const count = cam.tipo === 'ponto' ? (gj.features || []).length : 0;
+    const labelExt = count > 0 ? `${cam.label} (${count})` : cam.label;
+    
     container.insertAdjacentHTML('beforeend',
       `<label class="lyr">
          <input type="checkbox" id="${id}">
-         <span class="dot" style="background:${cam.cor}"></span>${cam.label}
+         <span class="dot" style="background:${cam.cor}"></span>${labelExt}
        </label>`);
 
-    container.querySelector('#' + id).addEventListener('change', (e) => {
+    const checkbox = container.querySelector('#' + id);
+    checkbox.addEventListener('change', (e) => {
       if (e.target.checked) layer.addTo(map);
       else map.removeLayer(layer);
     });

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Observatório de Justiça Climática · Coop Clima São Vicente</title>
+  <title>Observatório de Justiça Climática — São Vicente</title>
+  <meta name="description" content="O Observatório de Justiça Climática de São Vicente reúne dados públicos e pesquisas para tornar visível como as mudanças climáticas afetam de forma desigual os bairros da cidade.">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,9 @@
         <span class="logo logo-fallback">COOP <span>CLIMA</span><small>SÃO VICENTE</small></span>
       </a>
       <div class="top-right">
-        <button class="icon-btn" id="busca-btn" aria-label="Buscar">🔍</button>
+        <button class="search-btn-faux" id="busca-btn" aria-label="Buscar">
+          <div class="sbf-left"><span class="sbf-text">Buscar...</span></div>
+        </button>
         <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
           <span></span><span></span><span></span>
         </button>
@@ -40,43 +43,50 @@
   </header>
 
   <main id="conteudo">
-    <!-- HERO / MAPA -->
-    <div class="hero">
-      <div id="map"></div>
-      <div class="scrim"></div>
-      <div class="mapctl" id="mapctl">
-        <button class="mapctl-toggle" id="mapctl-toggle" aria-expanded="true">Camadas do mapa</button>
-        <div class="mapctl-body">
-          <label for="indicator">Colorir por</label>
-          <select id="indicator"></select>
-          <label>Pontos</label>
-          <div class="layers" id="layers"></div>
-        </div>
-      </div>
-      <div class="legend">
-        <b id="legtitle">—</b>
-        <div class="gradbar"></div>
-        <div class="gradlab"><span id="legmin">—</span><span id="legmax">—</span></div>
-      </div>
-      <div class="hero-content"><div class="hero-inner">
+    <!-- HERO INTRO -->
+    <section class="hero-intro">
+      <div class="wrap hero-inner">
         <span class="eyebrow">Justiça climática · dados públicos e pesquisa</span>
         <h1>Conheça o clima do seu
           <span class="scribble-word">bairro
             <svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18,42 C18,16 62,9 101,9 C152,9 186,21 186,43 C186,68 139,75 97,73 C54,71 23,64 20,43" fill="none" stroke="#e87722" stroke-width="5" stroke-linecap="round"/></svg>
           </span>
         </h1>
-        <p class="lead">Um retrato dos bairros de São Vicente: quem vive onde, quais áreas correm mais risco e onde a desigualdade se soma às ameaças climáticas.</p>
+        <p class="lead">O Observatório de Justiça Climática do COOP Clima de São Vicente reúne dados públicos e pesquisas para tornar visível como as mudanças climáticas afetam de forma desigual os bairros da cidade. Um retrato claro sobre quem vive onde, quais áreas correm mais risco e onde a desigualdade se soma às ameaças climáticas.</p>
         <div class="search">
           <input id="q" list="bairrolist" placeholder="Pesquise seu bairro" autocomplete="off" aria-label="Pesquise seu bairro">
           <datalist id="bairrolist"></datalist>
           <button id="go">Ver bairro</button>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#destaques">Ver indicadores</a>
+          <a class="btn btn-primary" href="#mapa-container">Explorar mapa</a>
           <a class="btn btn-ghost" href="#observatorio">Sobre o observatório</a>
         </div>
-      </div></div>
-    </div>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section id="mapa-container" class="mapa-section">
+      <div class="map-wrapper">
+        <div id="map"></div>
+        <button id="floating-reset" class="btn btn-primary" style="position:absolute; top:20px; left:50%; transform:translateX(-50%); z-index:800; padding:10px 24px; border-radius:30px; font-size:15px; box-shadow:0 6px 16px rgba(0,0,0,.4);">Visão Geral do Mapa</button>
+        <div class="mapctl" id="mapctl">
+          <button class="mapctl-toggle" id="mapctl-toggle" aria-expanded="true">Camadas do mapa</button>
+          <div class="mapctl-body">
+            <label for="indicator">Colorir por</label>
+            <select id="indicator"></select>
+            <label>Pontos</label>
+            <div class="layers" id="layers"></div>
+            <button id="reset-zoom" class="btn btn-ghost" style="width:100%; margin-top:12px; padding: 6px; font-size: 13px; color: var(--laranja); border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.05); border-radius: 6px;">Resetar zoom</button>
+          </div>
+        </div>
+        <div class="legend">
+          <b id="legtitle">—</b>
+          <div class="gradbar"></div>
+          <div class="gradlab"><span id="legmin">—</span><span id="legmax">—</span></div>
+        </div>
+      </div>
+    </section>
 
     <aside class="drawer" id="drawer" aria-label="Resumo do bairro">
       <button class="close" id="dclose" aria-label="Fechar">×</button>
@@ -118,12 +128,12 @@
           <h2>O que os dados mostram</h2>
           <p>Uma leitura rápida do território de São Vicente.</p>
         </div>
-        <div class="cards3" id="highlights"></div>
+        <div class="cards-grid" id="highlights"></div>
       </div>
     </section>
 
     <!-- PROJETOS / MÓDULOS -->
-    <section id="projetos" class="projetos-sec">
+    <section id="projetos-section" class="projetos-sec">
       <div class="wrap">
         <div class="sec-head">
           <span class="eyebrow">Explore</span>

@@ -19,15 +19,22 @@ export function renderHighlights(features) {
   const props = features.map((f) => f.properties);
   const limiar = CONFIG.destaques.altoRiscoLimiar;
   const maisVuln = [...props].sort((a, b) => b[CONFIG.vulnField] - a[CONFIG.vulnField])[0];
-  const menorRenda = [...props].sort((a, b) => a.renda - b.renda)[0];
   const popAltoRisco = props.filter((p) => p[CONFIG.vulnField] >= limiar).reduce((s, p) => s + p.pop, 0);
+  
+  const totalPop = props.reduce((s, p) => s + p.pop, 0);
+  const mediaRenda = props.reduce((s, p) => s + (p.renda * p.pop), 0) / totalPop;
+  const totalComunidades = props.filter(p => p.comunidade).length;
+
   const cards = [
-    { num: maisVuln[CONFIG.nameField], lab: `Bairro com maior vulnerabilidade climática: ${maisVuln[CONFIG.vulnField]}/100.`, src: 'Fonte: Censo 2022 (IBGE) + Defesa Civil' },
-    { num: formatValue(popAltoRisco, 'integer'), lab: `Pessoas vivem em bairros de alta vulnerabilidade (índice ≥ ${limiar}).`, src: 'Fonte: Censo 2022 (IBGE)' },
-    { num: menorRenda[CONFIG.nameField], lab: `Bairro de menor renda média: ${formatValue(menorRenda.renda, 'currency')}.`, src: 'Fonte: Censo 2022 (IBGE)' },
+    { emoji: '🌡️', num: maisVuln[CONFIG.nameField], lab: `Bairro mais vulnerável: ${maisVuln[CONFIG.vulnField]}/100 no índice.`, src: 'Fonte: Censo 2022 + Defesa Civil' },
+    { emoji: '👥', num: formatValue(popAltoRisco, 'integer'), lab: `Pessoas vivem em áreas de alto risco climático (≥ ${limiar}).`, src: 'Fonte: Censo 2022' },
+    { emoji: '💰', num: formatValue(mediaRenda, 'currency'), lab: `Renda média geral, porém com grande desigualdade no território.`, src: 'Fonte: Censo 2022' },
+    { emoji: '🏘️', num: totalComunidades, lab: `Bairros possuem comunidades urbanas mapeadas na cidade.`, src: 'Fonte: IBGE' },
+    { emoji: '🏫', num: '241', lab: `Unidades escolares na rede municipal, estadual e privada.`, src: 'Fonte: INEP' },
+    { emoji: '🏥', num: '427', lab: `Equipamentos de saúde listados no território.`, src: 'Fonte: CNES/DATASUS' },
   ];
   document.getElementById('highlights').innerHTML = cards
-    .map((c) => `<div class="hl"><div class="num">${c.num}</div><div class="lab">${c.lab}</div><div class="src">${c.src}</div></div>`)
+    .map((c) => `<div class="hl"><div class="emoji-icon">${c.emoji}</div><div class="num">${c.num}</div><div class="lab">${c.lab}</div><div class="src">${c.src}</div></div>`)
     .join('');
 }
 
