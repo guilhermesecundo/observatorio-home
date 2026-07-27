@@ -28,6 +28,34 @@ nav.main a:hover{ color:var(--azul); }
   nav.main a{ padding:14px 22px; border-top:1px solid rgba(255,255,255,.08); }
 }
 
+/* Convite / Hero Coop Clima (primeira seção) */
+.convite{ position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden; padding:96px 0; }
+.convite-bg{ position:absolute; inset:0; background:url('../images/hero-coopclima.png') center/cover no-repeat; transform:scale(1.06); animation:convite-zoom 18s ease-out forwards; }
+.convite-overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(26,30,44,.72) 0%, rgba(26,30,44,.78) 55%, rgba(26,30,44,.9) 100%); }
+.convite-inner{ position:relative; z-index:2; max-width:760px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+.convite-inner > *{ opacity:0; transform:translateY(22px); animation:convite-rise .8s cubic-bezier(.22,.61,.36,1) forwards; }
+.convite-inner .eyebrow{ animation-delay:.05s; color:#ffd9bf; }
+.convite-titulo{ animation-delay:.15s; }
+.convite-intro{ animation-delay:.28s; }
+.convite-justica{ animation-delay:.42s; }
+.convite-cta{ animation-delay:.56s; }
+.convite-titulo{ font-family:var(--fdisp); font-weight:900; font-size:clamp(56px,12vw,140px); line-height:.86; letter-spacing:1px; margin:14px 0 26px; text-transform:uppercase; text-shadow:0 8px 30px rgba(0,0,0,.35); }
+.convite-titulo span{ color:var(--laranja); }
+.convite-intro{ font-family:var(--fbody); font-size:clamp(16px,2vw,19px); line-height:1.65; opacity:.96; max-width:620px; margin:0 0 30px; }
+.convite-justica{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:18px; padding:24px 28px; max-width:640px; margin:0 0 34px; backdrop-filter:blur(3px); }
+.convite-justica h2{ font-family:var(--fdisp); font-weight:900; font-size:clamp(22px,3vw,30px); text-transform:uppercase; color:var(--azul); margin-bottom:10px; }
+.convite-justica p{ font-family:var(--fbody); font-size:15px; line-height:1.6; color:#ece7e2; margin:0; }
+.convite-cta{ display:inline-flex; align-items:center; gap:10px; font-size:16px; padding:15px 30px; box-shadow:0 12px 30px rgba(0,0,0,.4); }
+.convite-cta-arrow{ display:inline-block; animation:convite-bob 1.6s ease-in-out infinite; }
+@keyframes convite-zoom{ to{ transform:scale(1); } }
+@keyframes convite-rise{ to{ opacity:1; transform:translateY(0); } }
+@keyframes convite-bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(4px); } }
+@media (prefers-reduced-motion:reduce){
+  .convite-bg{ animation:none; transform:none; }
+  .convite-inner > *{ opacity:1; transform:none; animation:none; }
+  .convite-cta-arrow{ animation:none; }
+}
+
 /* Hero Intro (Texto separado do mapa) */
 .hero-intro{ padding: 80px 0; background:var(--escuro); color:#fff; display:flex; align-items:center; }
 .hero-inner{ max-width:680px; margin: 0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; }
