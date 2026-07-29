@@ -125,13 +125,15 @@
       "titulo": "Vulnerabilidade em Unidades de Saúde",
       "desc": "Consulte unidades de saúde em áreas suscetíveis a inundações ou deslizamentos.",
       "url": "projeto-saude-clima.html",
+      "externalUrl": "https://coop-clima.vercel.app/",
       "tipo": "site",
       "mapavel": false
     },
     {
-      "titulo": "Educação e Território",
-      "desc": "Clima e acesso à escola.",
-      "url": "#",
+      "titulo": "Observatório Educação Resiliente",
+      "desc": "Monitoramento integrado dos impactos climáticos sobre o acesso escolar em São Vicente.",
+      "url": "projeto-educacao-resiliente.html",
+      "externalUrl": "https://segalv.github.io/governoAberto/index.html",
       "tipo": "site",
       "mapavel": false
     },
