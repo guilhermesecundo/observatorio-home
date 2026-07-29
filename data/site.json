@@ -136,9 +136,10 @@
       "mapavel": false
     },
     {
-      "titulo": "Mapa de Cuidados São Vicente",
-      "desc": "Portal para cidadãos identificarem áreas contaminadas próximas e medidas de proteção.",
+      "titulo": "Mapa de Cuidados",
+      "desc": "Plataforma interativa para consultar áreas contaminadas, intervenções realizadas e medidas de precaução.",
       "url": "projeto-mapa-cuidados.html",
+      "externalUrl": "https://www.figma.com/site/vc4NAG7X4egyXkwF9w6Shu/Mapa-de-cuidados-de-S%C3%A3o-Vicente?node-id=0-1&t=d9xnLGD2rMTC7m4U-1",
       "tipo": "mapa",
       "mapavel": true
     },
