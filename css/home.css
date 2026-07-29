@@ -322,3 +322,63 @@ nav.main{ order:2; }
 .nrow p{ font-size:14px; color:var(--muted); margin:0; }
 .nrow:hover h3{ color:var(--verde); }
 @media (max-width:560px){ .nrow img{ width:96px; height:72px; } }
+
+/* Botão de link externo nos cards */
+.ext-btn {
+  display: inline-block;
+  border: 2px solid var(--laranja);
+  color: var(--laranja) !important;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-left: auto;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all .2s;
+}
+.ext-btn:hover {
+  background: var(--laranja);
+  color: #fff !important;
+}
+
+/* Card Hub (ex: Grupo 9) */
+.proj-hub {
+  grid-column: 1 / -1;
+  background: var(--escuro);
+  color: #fff;
+  border-color: var(--escuro);
+  text-align: center;
+  align-items: center;
+  padding: 34px;
+}
+.proj-hub h3 {
+  font-size: 26px;
+  color: var(--laranja);
+}
+.proj-hub p {
+  font-size: 16px;
+  color: #cfc8c2;
+  max-width: 600px;
+  margin: 10px auto 24px;
+}
+.proj-hub .ptag {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+.proj-hub .acao-wrap {
+  justify-content: center;
+  width: 100%;
+}
+.proj-hub .acao-wrap .proj-link {
+  background: var(--laranja);
+  color: #fff;
+  padding: 14px 26px;
+  border-radius: 10px;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+.proj-hub .acao-wrap .proj-link:hover {
+  background: var(--verde);
+}

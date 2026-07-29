@@ -68,14 +68,17 @@ export function renderProjetos(projetos) {
   const box = document.getElementById('projetos');
   if (!box) return;
   box.innerHTML = (projetos || []).map((p) => {
-    const tag = p.mapavel ? '<span class="ptag map">No mapa</span>' : '<span class="ptag ext">Página própria</span>';
-    const acao = p.tipo === 'app'
-      ? `<div class="stores">
-           <a href="${p.url}"><img src="images/badge-appstore.svg" alt="Baixar na App Store"></a>
-           <a href="${p.url}"><img src="images/badge-googleplay.svg" alt="Disponível no Google Play"></a>
-         </div>`
-      : `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">Acessar →</a>`;
-    return `<div class="proj"><div class="ptags">${tag}</div><h3>${p.titulo}</h3><p>${p.desc}</p>${acao}</div>`;
+    const isMapa = p.tipo === 'mapa' || p.mapavel;
+    const tagLabel = p.tipo === 'hub' ? 'Fonte de Dados' : (isMapa ? 'Mapa' : 'Página própria');
+    const tagCls = p.tipo === 'hub' ? 'ext' : (isMapa ? 'map' : 'ext');
+    const tag = `<span class="ptag ${tagCls}">${tagLabel}</span>`;
+    
+    const extLink = p.externalUrl ? `<a class="proj-link ext-btn" href="${p.externalUrl}" target="_blank" rel="noopener">Ir para o site ↗</a>` : '';
+    const mainBtnText = p.tipo === 'hub' ? 'Acessar base de dados ↗' : 'Saber mais →';
+    const mainLink = `<a class="proj-link" href="${p.url}" ${p.tipo === 'hub' ? 'target="_blank" rel="noopener"' : ''}>${mainBtnText}</a>`;
+    
+    const acao = `<div class="acao-wrap" style="display:flex; align-items:center; width:100%; margin-top:10px;">${mainLink}${extLink}</div>`;
+    return `<div class="proj ${p.tipo === 'hub' ? 'proj-hub' : ''}"><div class="ptags">${tag}</div><h3>${p.titulo}</h3><p>${p.desc}</p>${acao}</div>`;
   }).join('');
 }
 

@@ -86,59 +86,67 @@
   ],
   "projetos": [
     {
-      "titulo": "Conheça seu Bairro",
-      "desc": "Painel do seu bairro.",
-      "url": "#",
-      "tipo": "site",
+      "titulo": "Conheça seu Bairro São Vicente",
+      "desc": "Dashboard interativo com informações de utilidade pública e mapa de escolas e unidades de saúde.",
+      "url": "projeto-conheca-bairro.html",
+      "externalUrl": "https://rodrigonishimi.github.io/lupa-vicentina/",
+      "tipo": "mapa",
       "mapavel": true
     },
     {
       "titulo": "Mapa das Desigualdades",
-      "desc": "Vulnerabilidade social no território.",
-      "url": "#",
-      "tipo": "site",
+      "desc": "Mapa interativo cruzando dados de vulnerabilidade com o acesso a saúde, transporte e serviços urbanos.",
+      "url": "projeto-mapa-desigualdades.html",
+      "tipo": "mapa",
       "mapavel": true
     },
     {
-      "titulo": "Riscos Climáticos",
-      "desc": "Inundação e deslizamento.",
-      "url": "#",
-      "tipo": "app",
-      "mapavel": true
-    },
-    {
-      "titulo": "Serviços Públicos",
-      "desc": "Escolas e saúde por perto.",
-      "url": "#",
+      "titulo": "Raio de Cidadania",
+      "desc": "Veja estabelecimentos de saúde e educação ao seu redor e uma visão panorâmica por bairro.",
+      "url": "projeto-raio-cidadania.html",
       "tipo": "site",
       "mapavel": false
     },
     {
-      "titulo": "Saúde e Clima",
-      "desc": "Unidades expostas a eventos.",
-      "url": "#",
+      "titulo": "Radar Cidadão",
+      "desc": "Página para aproximar a população das informações sobre Riscos Climáticos, incluindo mapa de riscos.",
+      "url": "projeto-radar-cidadao.html",
+      "tipo": "mapa",
+      "mapavel": false
+    },
+    {
+      "titulo": "Justiça Climática",
+      "desc": "Mapa interativo e relatórios por bairro para auxiliar gestores na alocação eficiente de recursos.",
+      "url": "projeto-justica-climatica.html",
+      "tipo": "mapa",
+      "mapavel": false
+    },
+    {
+      "titulo": "Vulnerabilidade em Unidades de Saúde",
+      "desc": "Consulte unidades de saúde em áreas suscetíveis a inundações ou deslizamentos.",
+      "url": "projeto-saude-clima.html",
       "tipo": "site",
-      "mapavel": true
+      "mapavel": false
     },
     {
       "titulo": "Educação e Território",
       "desc": "Clima e acesso à escola.",
       "url": "#",
-      "tipo": "app",
+      "tipo": "site",
       "mapavel": false
     },
     {
-      "titulo": "Áreas Contaminadas",
-      "desc": "Passivos ambientais.",
-      "url": "#",
-      "tipo": "site",
+      "titulo": "Mapa de Cuidados São Vicente",
+      "desc": "Portal para cidadãos identificarem áreas contaminadas próximas e medidas de proteção.",
+      "url": "projeto-mapa-cuidados.html",
+      "tipo": "mapa",
       "mapavel": true
     },
     {
       "titulo": "Portal de Dados Abertos",
-      "desc": "Baixe as bases.",
-      "url": "#",
-      "tipo": "site",
+      "desc": "Acesse a base de dados completa com todas as informações mapeadas sobre São Vicente.",
+      "url": "https://portal-dados-abertos.vercel.app",
+      "tipo": "hub",
       "mapavel": false
     }
   ]
