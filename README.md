@@ -14,7 +14,7 @@ Este repositório contém os artefatos desenvolvidos pela Equipe 10 para o módu
 - Guilherme Secundo Santos - 14760297
 - Cauã Gabriel Muniz dos Santos - 14564405
 - Pedro Henrique Marchi de Freitas Branco - 12543075
-- Leonel Gabriel Muniz - 147778136
+- Leonel Marcoantonio Morgado - 147778136
 
 ## Dados e origem
 
