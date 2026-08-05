@@ -9,7 +9,10 @@ export function initDrawer() {
   el.name = document.getElementById('dname');
   el.sub  = document.getElementById('dvuln');
   el.body = document.getElementById('dbody');
-  document.getElementById('dclose').addEventListener('click', close);
+  document.getElementById('dclose').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
+  });
 }
 
 // feature: Feature do GeoJSON. onFocus(nome): opcional, para aproximar o mapa.
@@ -31,6 +34,6 @@ export function openDrawer(feature, onFocus) {
   if (onFocus) onFocus(p[CONFIG.nameField]);
 }
 
-function close() {
+export function closeDrawer() {
   el.root.classList.remove('open');
 }

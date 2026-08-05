@@ -2,49 +2,49 @@
   {
     "data": "15 jul 2026",
     "titulo": "Observatório é apresentado à comunidade de São Vicente",
-    "resumo": "Primeira versão do portal reúne mapa, indicadores e notícias num só lugar.",
+    "resumo": "Primeira versão do portal reúne mapa, indicadores e dados abertos para empoderar a população local.",
     "imagem": "images/noticia-mangue.svg",
     "destaque": true,
-    "corpo": "Primeira versão do portal reúne mapa, indicadores e notícias num só lugar.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+    "corpo": "O projeto COOP Clima de São Vicente lançou oficialmente a primeira versão de seu portal de dados abertos. O Observatório de Justiça Climática tem como objetivo principal democratizar o acesso à informação sobre vulnerabilidades locais, reunindo mapas interativos, cruzamento de dados sociodemográficos e mapeamento de riscos de inundação e deslizamentos.\n\nDurante o evento de lançamento, pesquisadores da USP e lideranças comunitárias discutiram como a ferramenta pode ser utilizada para pautar políticas públicas e planejar ações de resiliência nas áreas mais afetadas pelas mudanças climáticas."
   },
   {
     "data": "12 jul 2026",
     "titulo": "Mutirão registra pontos de alagamento na Zona Noroeste",
-    "resumo": "Mapeamento colaborativo com moradores marcou novos pontos críticos de enchente.",
+    "resumo": "Mapeamento colaborativo com moradores marcou novos pontos críticos de enchente na plataforma.",
     "imagem": "images/noticia-estacao.svg",
     "destaque": true,
-    "corpo": "Mapeamento colaborativo com moradores marcou novos pontos críticos de enchente.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+    "corpo": "Em uma ação de mapeamento colaborativo promovida pelo COOP Clima, moradores de diversos bairros da Zona Noroeste percorreram as ruas para catalogar áreas que sofrem com enchentes frequentes. Utilizando smartphones, os participantes inseriram dados fotográficos e coordenadas diretamente na base do Observatório.\n\nEsses novos pontos críticos foram validados e já estão integrados ao mapa interativo, ajudando a compor um retrato muito mais fiel da realidade do que os dados oficiais anteriores, que apresentavam grandes lacunas nas áreas de comunidade."
   },
   {
     "data": "03 jul 2026",
-    "titulo": "Escola municipal instala estação meteorológica",
-    "resumo": "Estação de baixo custo começa a medir o microclima do bairro.",
+    "titulo": "Escolas municipais instalam estações meteorológicas",
+    "resumo": "Equipamentos de baixo custo começam a medir o microclima dos bairros de São Vicente em tempo real.",
     "imagem": "images/noticia-indice.svg",
     "destaque": true,
-    "corpo": "Estação de baixo custo começa a medir o microclima do bairro.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+    "corpo": "O projeto COOP Clima concluiu a instalação das três primeiras estações meteorológicas comunitárias em escolas públicas do município. Desenvolvidas com hardware de baixo custo, as estações são capazes de medir temperatura, umidade e índice pluviométrico, transmitindo os dados em tempo real para o banco de dados do Observatório.\n\nA iniciativa não só fortalece a rede de monitoramento climático local, como também funciona como ferramenta pedagógica: os alunos estão sendo capacitados para analisar as leituras e entender as variações do microclima dentro de seus próprios bairros."
   },
   {
     "data": "28 jun 2026",
     "titulo": "Oficina ensina moradores a consultar dados abertos",
-    "resumo": "Encontro mostrou como usar o portal para acompanhar o próprio bairro.",
+    "resumo": "Encontro de letramento de dados mostrou como usar o portal para acompanhar e planejar o próprio bairro.",
     "imagem": "images/noticia-mangue.svg",
     "destaque": false,
-    "corpo": "Encontro mostrou como usar o portal para acompanhar o próprio bairro.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+    "corpo": "Mais de 40 líderes comunitários participaram da oficina 'Dados Abertos e Justiça Climática' organizada pela equipe do projeto. O foco do encontro foi o letramento em dados — ensinar a população a acessar, interpretar e utilizar o mapa interativo do Observatório.\n\n'Entender que o seu bairro tem a maior concentração de vulnerabilidade não é apenas um número, é um argumento técnico que a comunidade ganha para cobrar infraestrutura da prefeitura', comentou uma das pesquisadoras responsáveis pelo treinamento."
   },
   {
     "data": "21 jun 2026",
     "titulo": "Novo índice de vulnerabilidade climática por bairro",
-    "resumo": "Pesquisa da USP com a Prefeitura cruza renda, população e áreas de risco.",
+    "resumo": "Pesquisa do COOP Clima cruza renda, dados do IBGE e áreas de risco para criar métrica inédita.",
     "imagem": "images/noticia-estacao.svg",
     "destaque": false,
-    "corpo": "Pesquisa da USP com a Prefeitura cruza renda, população e áreas de risco.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+    "corpo": "Um novo modelo de análise desenvolvido por pesquisadores parceiros do COOP Clima resultou no Índice de Vulnerabilidade Climática de São Vicente. A métrica, que vai de 0 a 100, cruza densidade populacional, renda média, incidência de áreas de risco geológico e indicadores sociodemográficos do último Censo.\n\nOs resultados já estão disponíveis no mapa do Observatório e revelam que os extremos de vulnerabilidade coincidem exatamente com as áreas de menor investimento em infraestrutura urbana nas últimas duas décadas."
   },
   {
     "data": "10 jun 2026",
     "titulo": "Parceria amplia rede de sensores comunitários",
-    "resumo": "Mais escolas e associações passam a coletar dados locais de chuva e calor.",
+    "resumo": "Mais escolas e associações de moradores passam a integrar a rede de coleta de dados do projeto.",
     "imagem": "images/noticia-indice.svg",
     "destaque": false,
-    "corpo": "Mais escolas e associações passam a coletar dados locais de chuva e calor.\n\nEsta é uma notícia de demonstração do observatório, usada para ilustrar a página de leitura completa e a lista cronológica."
+    "corpo": "Uma nova rodada de expansão do projeto garantiu que mais associações de bairro passem a integrar a rede de sensores comunitários. Com o apoio de novos voluntários, o mapeamento de áreas de risco e a coleta de dados de chuva serão ampliados para a região insular de São Vicente.\n\nA expectativa é que até o fim do ano, 100% dos bairros com índice de vulnerabilidade superior a 60 pontos possuam pelo menos um ponto focal de monitoramento comunitário."
   }
 ]

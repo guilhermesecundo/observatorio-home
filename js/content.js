@@ -19,15 +19,22 @@ export function renderHighlights(features) {
   const props = features.map((f) => f.properties);
   const limiar = CONFIG.destaques.altoRiscoLimiar;
   const maisVuln = [...props].sort((a, b) => b[CONFIG.vulnField] - a[CONFIG.vulnField])[0];
-  const menorRenda = [...props].sort((a, b) => a.renda - b.renda)[0];
   const popAltoRisco = props.filter((p) => p[CONFIG.vulnField] >= limiar).reduce((s, p) => s + p.pop, 0);
+  
+  const totalPop = props.reduce((s, p) => s + p.pop, 0);
+  const mediaRenda = props.reduce((s, p) => s + (p.renda * p.pop), 0) / totalPop;
+  const totalComunidades = props.filter(p => p.comunidade).length;
+
   const cards = [
-    { num: maisVuln[CONFIG.nameField], lab: `Bairro com maior vulnerabilidade climática: ${maisVuln[CONFIG.vulnField]}/100.`, src: 'Fonte: Censo 2022 (IBGE) + Defesa Civil' },
-    { num: formatValue(popAltoRisco, 'integer'), lab: `Pessoas vivem em bairros de alta vulnerabilidade (índice ≥ ${limiar}).`, src: 'Fonte: Censo 2022 (IBGE)' },
-    { num: menorRenda[CONFIG.nameField], lab: `Bairro de menor renda média: ${formatValue(menorRenda.renda, 'currency')}.`, src: 'Fonte: Censo 2022 (IBGE)' },
+    { emoji: '🌡️', num: maisVuln[CONFIG.nameField], lab: `Bairro mais vulnerável: ${maisVuln[CONFIG.vulnField]}/100 no índice.`, src: 'Fonte: Censo 2022 + Defesa Civil' },
+    { emoji: '👥', num: formatValue(popAltoRisco, 'integer'), lab: `Pessoas vivem em áreas de alto risco climático (≥ ${limiar}).`, src: 'Fonte: Censo 2022' },
+    { emoji: '💰', num: formatValue(mediaRenda, 'currency'), lab: `Renda média geral, porém com grande desigualdade no território.`, src: 'Fonte: Censo 2022' },
+    { emoji: '🏘️', num: totalComunidades, lab: `Bairros possuem comunidades urbanas mapeadas na cidade.`, src: 'Fonte: IBGE' },
+    { emoji: '🏫', num: '241', lab: `Unidades escolares na rede municipal, estadual e privada.`, src: 'Fonte: INEP' },
+    { emoji: '🏥', num: '427', lab: `Equipamentos de saúde listados no território.`, src: 'Fonte: CNES/DATASUS' },
   ];
   document.getElementById('highlights').innerHTML = cards
-    .map((c) => `<div class="hl"><div class="num">${c.num}</div><div class="lab">${c.lab}</div><div class="src">${c.src}</div></div>`)
+    .map((c) => `<div class="hl"><div class="emoji-icon">${c.emoji}</div><div class="num">${c.num}</div><div class="lab">${c.lab}</div><div class="src">${c.src}</div></div>`)
     .join('');
 }
 
@@ -61,14 +68,17 @@ export function renderProjetos(projetos) {
   const box = document.getElementById('projetos');
   if (!box) return;
   box.innerHTML = (projetos || []).map((p) => {
-    const tag = p.mapavel ? '<span class="ptag map">No mapa</span>' : '<span class="ptag ext">Página própria</span>';
-    const acao = p.tipo === 'app'
-      ? `<div class="stores">
-           <a href="${p.url}"><img src="images/badge-appstore.svg" alt="Baixar na App Store"></a>
-           <a href="${p.url}"><img src="images/badge-googleplay.svg" alt="Disponível no Google Play"></a>
-         </div>`
-      : `<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">Acessar →</a>`;
-    return `<div class="proj"><div class="ptags">${tag}</div><h3>${p.titulo}</h3><p>${p.desc}</p>${acao}</div>`;
+    const isMapa = p.tipo === 'mapa' || p.mapavel;
+    const tagLabel = p.tipo === 'hub' ? 'Fonte de Dados' : (isMapa ? 'Mapa' : 'Página própria');
+    const tagCls = p.tipo === 'hub' ? 'ext' : (isMapa ? 'map' : 'ext');
+    const tag = `<span class="ptag ${tagCls}">${tagLabel}</span>`;
+    
+    const extLink = p.externalUrl ? `<a class="proj-link ext-btn" href="${p.externalUrl}" target="_blank" rel="noopener">Ir para o site ↗</a>` : '';
+    const mainBtnText = p.tipo === 'hub' ? 'Acessar base de dados ↗' : 'Saber mais →';
+    const mainLink = `<a class="proj-link" href="${p.url}" ${p.tipo === 'hub' ? 'target="_blank" rel="noopener"' : ''}>${mainBtnText}</a>`;
+    
+    const acao = `<div class="acao-wrap" style="display:flex; align-items:center; width:100%; margin-top:10px;">${mainLink}${extLink}</div>`;
+    return `<div class="proj ${p.tipo === 'hub' ? 'proj-hub' : ''}"><div class="ptags">${tag}</div><h3>${p.titulo}</h3><p>${p.desc}</p>${acao}</div>`;
   }).join('');
 }
 

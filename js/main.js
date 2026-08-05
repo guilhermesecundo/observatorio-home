@@ -3,7 +3,7 @@ import { CONFIG } from './config.js';
 import { loadJSON, loadAll } from './api.js';
 import { createMap, createChoropleth, createOverlays } from './map.js';
 import { initLegend, updateLegend } from './legend.js';
-import { initDrawer, openDrawer } from './drawer.js';
+import { initDrawer, openDrawer, closeDrawer } from './drawer.js';
 import { initSearch } from './search.js';
 import { renderWords, renderHighlights, renderNews, initCarousel, renderSite } from './content.js';
 import { initBusca } from './busca.js';
@@ -83,9 +83,17 @@ async function main() {
     select.addEventListener('change', (e) => applyIndicator(e.target.value));
     applyIndicator(data.indicadores[0].key);
     choropleth.fitAll();
+    
+    document.getElementById('reset-zoom')?.addEventListener('click', () => { choropleth.fitAll(); closeDrawer(); });
+    document.getElementById('floating-reset')?.addEventListener('click', () => { choropleth.fitAll(); closeDrawer(); });
+    map.on('resetview', () => choropleth.fitAll());
 
     // Busca
-    initSearch(bairros.features, (feature) => openDrawer(feature, choropleth.focus));
+    const showOnMap = (f) => {
+      document.getElementById('mapa-container').scrollIntoView({ behavior: 'smooth' });
+      openDrawer(f, choropleth.focus);
+    };
+    initSearch(bairros.features, showOnMap);
 
     // Conteúdo
     renderWords(data.palavras);
@@ -93,7 +101,7 @@ async function main() {
     renderNews(data.noticias);
     initCarousel();
     renderSite(data.site);
-    initBusca({ bairros, noticias: data.noticias, onBairro: (f) => openDrawer(f, choropleth.focus) });
+    initBusca({ bairros, noticias: data.noticias, onBairro: showOnMap });
     initEasterEgg(data.site.equipe);
   } catch (err) {
     console.error(err);

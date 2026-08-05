@@ -12,7 +12,7 @@ export function initBusca({ bairros, noticias, onBairro }) {
 
   const secoes = [
     ['Sobre o observatório', '#observatorio'], ['O que é justiça climática', '#justica'],
-    ['Indicadores em destaque', '#destaques'], ['Projetos e módulos', '#projetos'],
+    ['Indicadores em destaque', '#destaques'], ['Projetos e módulos', '#projetos-section'],
     ['Notícias', '#noticias'], ['Contato', '#contato'],
   ];
   const index = [
@@ -37,5 +37,8 @@ export function initBusca({ bairros, noticias, onBairro }) {
   btn.addEventListener('click', open);
   document.getElementById('busca-close').addEventListener('click', close);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); }
+    if (e.key === 'Escape') close();
+  });
 }
